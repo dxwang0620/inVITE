@@ -229,27 +229,61 @@
   .from span { font-family: var(--script); font-size: 26px; color: var(--red); margin-left: 6px; }
 
   /* 簽名 */
-  .sign-box { margin-top: 26px; }
-  .sign-box h3 { margin: 0 0 4px; font-size: 15px; text-align: center; color: var(--green); letter-spacing: .15em; }
-  .sign-box p { margin: 0 0 10px; font-size: 12px; text-align: center; color: rgba(43, 36, 32, .6); }
+  .sign-box { margin-top: 8px; }
+  /* 票根撕線 */
+  .perf { position: relative; margin: 26px -26px 20px; border-top: 2px dashed rgba(217, 178, 106, .55); }
+  .perf::before, .perf::after {
+    content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: #0b1730;
+  }
+  .perf::before { left: -11px; } .perf::after { right: -11px; }
+  .rsvp { margin: 0; text-align: center; font-family: var(--script); font-size: 30px; color: var(--gold); line-height: 1.1; }
+  .sign-box h3 { margin: 2px 0 4px; font-size: 16px; text-align: center; color: var(--green); letter-spacing: .2em; }
+  .sign-tip { margin: 0 0 14px; font-size: 12px; text-align: center; color: rgba(43, 36, 32, .6); letter-spacing: .1em; }
   .pad-wrap {
-    position: relative; height: 150px; border-radius: 4px;
-    background: #fffdf7; border: 1px solid rgba(217, 178, 106, .7);
+    position: relative; height: 180px; border-radius: 10px;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 35px, rgba(217, 178, 106, .14) 35px 36px),
+      #fffdf8;
+    border: 1px solid rgba(217, 178, 106, .8);
+    box-shadow: inset 0 2px 8px rgba(120, 90, 40, .1);
   }
-  .pad-wrap::after {
-    content: "×"; position: absolute; left: 14px; bottom: 30px; font-size: 16px; color: rgba(43, 36, 32, .35); pointer-events: none;
+  .pad-wrap.active { border-color: var(--red); }
+  .pad-ph {
+    position: absolute; inset: 0 0 40px; display: grid; place-items: center;
+    font-size: 15px; letter-spacing: .3em; color: rgba(43, 36, 32, .25); pointer-events: none; transition: opacity .2s;
   }
+  .pad-wrap.has-ink .pad-ph { opacity: 0; }
   .pad-wrap .baseline {
-    position: absolute; left: 30px; right: 14px; bottom: 34px; border-bottom: 1px dashed rgba(43, 36, 32, .3); pointer-events: none;
+    position: absolute; left: 34px; right: 16px; bottom: 38px; border-bottom: 1.5px solid rgba(163, 22, 43, .35); pointer-events: none;
   }
-  #pad { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
-  .btns { display: flex; gap: 10px; margin-top: 12px; }
+  .pad-wrap .x-mark { position: absolute; left: 14px; bottom: 34px; font-size: 18px; color: rgba(163, 22, 43, .5); pointer-events: none; }
+  #pad { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; border-radius: 10px; }
+  .btns { display: flex; gap: 10px; margin-top: 14px; }
   .btn {
-    flex: 1; min-height: 48px; border-radius: 24px; font-family: var(--serif); font-size: 15px; letter-spacing: .1em;
-    border: 1px solid var(--red); background: transparent; color: var(--red); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 50px; border-radius: 12px; font-family: var(--serif); font-size: 15px; letter-spacing: .08em; cursor: pointer;
+    transition: transform .15s ease, opacity .2s ease;
   }
-  .btn.primary { background: var(--red); color: var(--paper); border-color: var(--red); }
-  .btn:disabled { opacity: .4; }
+  .btn:active:not(:disabled) { transform: scale(.97); }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+  .btn.ghost { flex: 1; background: #fffdf8; color: var(--ink); border: 1px solid rgba(43, 36, 32, .2); }
+  .btn.primary {
+    flex: 2; color: #fff8e6; border: 0;
+    background: linear-gradient(180deg, #c42a42, var(--red));
+    box-shadow: inset 0 0 0 1px rgba(240, 217, 164, .6), 0 6px 14px rgba(163, 22, 43, .3);
+  }
+  .btn.primary svg { color: var(--gold-soft); }
+  .btn:disabled { opacity: .35; box-shadow: none; }
+
+  /* 信封頁：重新簽名 */
+  .reset-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; padding: 0 20px; border-radius: 22px; margin-top: -12px;
+    font-family: var(--serif); font-size: 14px; letter-spacing: .12em; color: var(--gold-soft);
+    background: rgba(255, 255, 255, .06); border: 1px solid rgba(217, 178, 106, .5);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: pointer;
+  }
+  .reset-btn svg { width: 16px; height: 16px; }
   .text-btn {
     display: block; margin: 16px auto 0; min-height: 44px; padding: 0 16px;
     background: none; border: 0; font-family: var(--serif); font-size: 13px; color: rgba(43, 36, 32, .55);
@@ -351,6 +385,10 @@
   </div>
 
   <div class="hint" id="hint">輕觸信封　拆開邀請</div>
+  <button class="reset-btn" id="resetBtn" type="button" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+    清除簽名，重新簽
+  </button>
 </main>
 
 <div class="overlay" id="overlay" hidden>
@@ -379,16 +417,19 @@
     <p class="from">敬邀<span>Your Friend</span></p>
 
     <section class="sign-box">
-      <div class="divider"><svg><use href="#star"/></svg></div>
+      <div class="perf" aria-hidden="true"></div>
+      <p class="rsvp">R.S.V.P.</p>
       <h3>收下這份邀請</h3>
-      <p>請在下方簽名，簽好後會封回信封上</p>
-      <div class="pad-wrap">
+      <p class="sign-tip">用手指在下方簽上您的名字</p>
+      <div class="pad-wrap" id="padWrap">
+        <span class="pad-ph">在 這 裡 簽 名</span>
+        <span class="x-mark" aria-hidden="true">✕</span>
         <div class="baseline"></div>
         <canvas id="pad" aria-label="簽名區"></canvas>
       </div>
       <div class="btns">
-        <button class="btn" id="clearBtn" type="button">清除</button>
-        <button class="btn primary" id="doneBtn" type="button" disabled>完成簽名</button>
+        <button class="btn ghost" id="clearBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>重寫</button>
+        <button class="btn primary" id="doneBtn" type="button" disabled><svg><use href="#star"/></svg>簽好了，封回信封</button>
       </div>
       <button class="text-btn" id="backBtn" type="button">先收回信封</button>
     </section>
@@ -460,6 +501,7 @@
     if (busy || !overlay.hidden) return;
     busy = true;
     hint.style.visibility = 'hidden';
+    resetBtn.hidden = true;
     env.classList.add('opening', 'seal-off');
     await sleep(280);
     env.classList.add('flap-open');
@@ -494,6 +536,7 @@
     env.classList.remove('seal-off', 'opening');
     hint.textContent = tag.classList.contains('signed') ? '已簽收　輕觸可再看一次' : '輕觸信封　拆開邀請';
     hint.style.visibility = 'visible';
+    resetBtn.hidden = !tag.classList.contains('signed');
     busy = false;
   }
 
@@ -505,54 +548,75 @@
   const pad = document.getElementById('pad');
   const pctx = pad.getContext('2d');
   const doneBtn = document.getElementById('doneBtn');
+  const padWrap = document.getElementById('padWrap');
   let drawing = false, hasInk = false, last = null, lastMid = null, padSize = '';
 
-  function sizePad() {
-    const rect = pad.getBoundingClientRect();
-    const key = rect.width + 'x' + rect.height;
-    if (key === padSize) return;
+  // 用 offsetWidth（不受縮放動畫影響）決定畫布大小
+  function sizePad(force) {
+    const w = pad.offsetWidth, h = pad.offsetHeight;
+    if (!w || !h) return;
+    const key = w + 'x' + h;
+    if (key === padSize && !force) return;
     padSize = key;
     const dpr = window.devicePixelRatio || 1;
-    pad.width = Math.round(rect.width * dpr);
-    pad.height = Math.round(rect.height * dpr);
+    pad.width = Math.round(w * dpr);
+    pad.height = Math.round(h * dpr);
     pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     pctx.lineCap = 'round'; pctx.lineJoin = 'round';
-    pctx.strokeStyle = '#1e1a3a'; pctx.fillStyle = '#1e1a3a'; pctx.lineWidth = 2.6;
+    pctx.strokeStyle = '#1e1a3a'; pctx.fillStyle = '#1e1a3a'; pctx.lineWidth = 3;
     setInk(false);
   }
-  function setInk(v) { hasInk = v; doneBtn.disabled = !v; }
-  function pos(e) { const r = pad.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-
-  pad.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    pad.setPointerCapture(e.pointerId);
-    drawing = true;
-    last = lastMid = pos(e);
-    pctx.beginPath(); pctx.arc(last.x, last.y, pctx.lineWidth / 2, 0, Math.PI * 2); pctx.fill();
-    setInk(true);
-  });
-  pad.addEventListener('pointermove', e => {
-    if (!drawing) return;
-    const p = pos(e);
+  function setInk(v) { hasInk = v; doneBtn.disabled = !v; padWrap.classList.toggle('has-ink', v); }
+  // 換算成畫布座標（就算卡片還在縮放也對得準）
+  function pos(e) {
+    const r = pad.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (pad.offsetWidth / r.width),
+      y: (e.clientY - r.top) * (pad.offsetHeight / r.height)
+    };
+  }
+  function strokeTo(p) {
     const mid = { x: (last.x + p.x) / 2, y: (last.y + p.y) / 2 };
     pctx.beginPath();
     pctx.moveTo(lastMid.x, lastMid.y);
     pctx.quadraticCurveTo(last.x, last.y, mid.x, mid.y);
     pctx.stroke();
     last = p; lastMid = mid;
+  }
+
+  pad.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    if (!hasInk) sizePad();
+    try { pad.setPointerCapture(e.pointerId); } catch (_) {}
+    drawing = true;
+    padWrap.classList.add('active');
+    last = lastMid = pos(e);
+    pctx.beginPath(); pctx.arc(last.x, last.y, pctx.lineWidth / 2, 0, Math.PI * 2); pctx.fill();
+    setInk(true);
+  });
+  pad.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    e.preventDefault();
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const ev of (evs.length ? evs : [e])) strokeTo(pos(ev));
   });
   const endStroke = () => {
     if (!drawing) return;
     drawing = false;
+    padWrap.classList.remove('active');
     pctx.beginPath(); pctx.moveTo(lastMid.x, lastMid.y); pctx.lineTo(last.x, last.y); pctx.stroke();
   };
   pad.addEventListener('pointerup', endStroke);
   pad.addEventListener('pointercancel', endStroke);
+  pad.addEventListener('lostpointercapture', endStroke);
+  // iOS：簽名時不要讓整頁跟著捲動或放大
+  ['touchstart', 'touchmove'].forEach(t => pad.addEventListener(t, e => e.preventDefault(), { passive: false }));
 
-  document.getElementById('clearBtn').addEventListener('click', () => {
+  function clearPad() {
     pctx.save(); pctx.setTransform(1, 0, 0, 1, 0, 0); pctx.clearRect(0, 0, pad.width, pad.height); pctx.restore();
     setInk(false);
-  });
+  }
+  document.getElementById('clearBtn').addEventListener('click', clearPad);
 
   // 裁掉簽名四周的空白，讓信封上的簽名夠大
   function trimmedSignature() {
@@ -585,6 +649,19 @@
     if (animate) { void sigImg.offsetWidth; sigImg.classList.add('ink'); }
   }
 
+  // 回到簽名之前：清掉手機上存的簽名
+  const resetBtn = document.getElementById('resetBtn');
+  resetBtn.addEventListener('click', () => {
+    if (busy) return;
+    try { localStorage.removeItem('invite-signature'); } catch (_) {}
+    tag.classList.remove('signed');
+    env.classList.remove('is-signed');
+    sigImg.removeAttribute('src');
+    clearPad();
+    hint.textContent = '輕觸信封　拆開邀請';
+    resetBtn.hidden = true;
+  });
+
   doneBtn.addEventListener('click', async () => {
     if (!hasInk || busy) return;
     const src = trimmedSignature();
@@ -600,7 +677,7 @@
   // 之前簽過的話，直接顯示在信封上
   try {
     const saved = localStorage.getItem('invite-signature');
-    if (saved) { showSignature(saved, false); hint.textContent = '已簽收　輕觸可再看一次'; }
+    if (saved) { showSignature(saved, false); hint.textContent = '已簽收　輕觸可再看一次'; resetBtn.hidden = false; }
   } catch (_) {}
 })();
 </script>
