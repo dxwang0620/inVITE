@@ -149,6 +149,8 @@
     transition: transform .35s ease, opacity .35s ease;
   }
   .seal svg { width: 26px; height: 26px; }
+  .envelope.is-signed .seal { display: none; }
+  .stage, .letter { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   .envelope.seal-off .seal { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
 
   .tag {
@@ -363,9 +365,7 @@
 
     <p class="greet">親愛的 <b class="js-name">○○</b> 女士：</p>
     <p class="body-text">
-      街角的燈亮了，空氣裡有肉桂和松木的味道，又到了一年最溫暖的時候。
-      今年的聖誕夜，想邀請您一起坐下來，吃一頓慢慢的晚餐，
-      聊聊這一年的大小事，為 2026 畫下一個美好的句點。
+      街角的燈亮了，空氣裡有肉桂和松木的味道，又到了一年最溫暖的時候。今年的聖誕夜，想邀請您一起坐下來，吃一頓慢慢的晚餐，聊聊這一年的大小事，為 2026 畫下一個美好的句點。
     </p>
 
     <dl class="details">
@@ -580,6 +580,7 @@
   function showSignature(src, animate) {
     sigImg.src = src;
     tag.classList.add('signed');
+    env.classList.add('is-signed');
     sigImg.classList.remove('ink');
     if (animate) { void sigImg.offsetWidth; sigImg.classList.add('ink'); }
   }
